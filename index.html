@@ -1,0 +1,3699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>青柚集市 · 二手校园网 UI 原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============ 设计令牌（来自 P5 设计规范板） ============ */
+    :root {
+      --primary: #1F7A61;
+      /* 主色 */
+      --brand: #3AAE8B;
+      /* 品牌绿 */
+      --mint: #EAF7F1;
+      /* 浅薄荷 */
+      --mint-2: #DDF3EA;
+      /* 徽章底 */
+      --mint-3: #F0FAF6;
+      /* 分类 pill 底 */
+      --line: #E4EEE9;
+      /* 分隔线 */
+      --accent: #E2603A;
+      /* 强调橙 */
+      --ink: #1B2B27;
+      /* 主文字 */
+      --text: #5A6B65;
+      /* 正文 */
+      --muted: #8A9A94;
+      /* 辅助 */
+      --hint: #A3B0AB;
+      /* 占位 */
+      --bg: #F7FBF9;
+      /* 页面底 */
+      --footer: #EDF7F2;
+      /* 页脚底 */
+      --pill: #BCE7D6;
+      /* 次按钮描边 */
+      --price-bg: #FFF6F0;
+      /* 价格区 */
+      --input: #FAFCFB;
+      /* 输入框 */
+      --white: #FFFFFF;
+      --grad: linear-gradient(90deg, #EBF7F2 0%, #F7FCFA 100%);
+      --grad-brand: linear-gradient(90deg, #CCEBDE 0%, #EBF7F2 100%);
+      --sh-card: 0 4px 14px rgba(28, 74, 59, .06);
+      --sh-search: 0 8px 24px rgba(28, 74, 59, .10);
+      --sh-modal: 0 12px 36px rgba(28, 74, 59, .10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      background: #E6EDE9
+    }
+
+    body {
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: #E6EDE9;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .num {
+      font-family: "Geist", "Inter", "Helvetica Neue", Arial, sans-serif
+    }
+
+    #stage {
+      width: 1440px;
+      flex: 0 0 1440px;
+      background: var(--bg);
+      overflow: hidden
+    }
+
+    /* ============ 通用工具类 ============ */
+    .col {
+      display: flex;
+      flex-direction: column
+    }
+
+    .row {
+      display: flex;
+      flex-direction: row;
+      align-items: center
+    }
+
+    .between {
+      justify-content: space-between
+    }
+
+    .jcenter {
+      justify-content: center
+    }
+
+    .jend {
+      justify-content: flex-end
+    }
+
+    .acenter {
+      align-items: center
+    }
+
+    .astart {
+      align-items: flex-start
+    }
+
+    .fill {
+      flex: 1;
+      min-width: 0
+    }
+
+    .wrap {
+      flex-wrap: wrap
+    }
+
+    .g4 {
+      gap: 4px
+    }
+
+    .g6 {
+      gap: 6px
+    }
+
+    .g8 {
+      gap: 8px
+    }
+
+    .g9 {
+      gap: 9px
+    }
+
+    .g10 {
+      gap: 10px
+    }
+
+    .g12 {
+      gap: 12px
+    }
+
+    .g14 {
+      gap: 14px
+    }
+
+    .g16 {
+      gap: 16px
+    }
+
+    .g18 {
+      gap: 18px
+    }
+
+    .g20 {
+      gap: 20px
+    }
+
+    .g22 {
+      gap: 22px
+    }
+
+    .g24 {
+      gap: 24px
+    }
+
+    .g28 {
+      gap: 28px
+    }
+
+    .g32 {
+      gap: 32px
+    }
+
+    .g36 {
+      gap: 36px
+    }
+
+    .g40 {
+      gap: 40px
+    }
+
+    .g48 {
+      gap: 48px
+    }
+
+    .t9 {
+      font-size: 9px
+    }
+
+    .t11 {
+      font-size: 11px
+    }
+
+    .t12 {
+      font-size: 12px
+    }
+
+    .t13 {
+      font-size: 13px
+    }
+
+    .t14 {
+      font-size: 14px
+    }
+
+    .t15 {
+      font-size: 15px
+    }
+
+    .t16 {
+      font-size: 16px
+    }
+
+    .t18 {
+      font-size: 18px
+    }
+
+    .t20 {
+      font-size: 20px
+    }
+
+    .t24 {
+      font-size: 24px
+    }
+
+    .t26 {
+      font-size: 26px
+    }
+
+    .t32 {
+      font-size: 32px
+    }
+
+    .t36 {
+      font-size: 36px
+    }
+
+    .t40 {
+      font-size: 40px
+    }
+
+    .w400 {
+      font-weight: 400
+    }
+
+    .w500 {
+      font-weight: 500
+    }
+
+    .w600 {
+      font-weight: 600
+    }
+
+    .w700 {
+      font-weight: 700
+    }
+
+    .c-ink {
+      color: var(--ink)
+    }
+
+    .c-text {
+      color: var(--text)
+    }
+
+    .c-muted {
+      color: var(--muted)
+    }
+
+    .c-hint {
+      color: var(--hint)
+    }
+
+    .c-primary {
+      color: var(--primary)
+    }
+
+    .c-accent {
+      color: var(--accent)
+    }
+
+    .c-white {
+      color: #fff
+    }
+
+    .c-ink2 {
+      color: #143D33
+    }
+
+    .c-brandtext {
+      color: #2C5145
+    }
+
+    .c-pricehint {
+      color: #B05A38
+    }
+
+    .lh20 {
+      line-height: 20px
+    }
+
+    .lh21 {
+      line-height: 21px
+    }
+
+    .lh22 {
+      line-height: 22px
+    }
+
+    .lh24 {
+      line-height: 24px
+    }
+
+    .lh26 {
+      line-height: 26px
+    }
+
+    .lh28 {
+      line-height: 28px
+    }
+
+    .lh36 {
+      line-height: 36px
+    }
+
+    .lh48 {
+      line-height: 48px
+    }
+
+    .lh52 {
+      line-height: 52px
+    }
+
+    .center-text {
+      text-align: center
+    }
+
+    .r6 {
+      border-radius: 6px
+    }
+
+    .r8 {
+      border-radius: 8px
+    }
+
+    .r10 {
+      border-radius: 10px
+    }
+
+    .r12 {
+      border-radius: 12px
+    }
+
+    .r14 {
+      border-radius: 14px
+    }
+
+    .r16 {
+      border-radius: 16px
+    }
+
+    .r20 {
+      border-radius: 20px
+    }
+
+    .r999 {
+      border-radius: 999px
+    }
+
+    .bd {
+      border: 1px solid var(--line)
+    }
+
+    .bd-pill {
+      border: 1px solid var(--pill)
+    }
+
+    .bd-mint {
+      border: 1px solid var(--pill)
+    }
+
+    .bd-input {
+      border: 1px solid #DCE9E3
+    }
+
+    .bg-white {
+      background: var(--white)
+    }
+
+    .bg-bg {
+      background: var(--bg)
+    }
+
+    .bg-footer {
+      background: var(--footer)
+    }
+
+    .bg-mint {
+      background: var(--mint)
+    }
+
+    .bg-mint2 {
+      background: var(--mint-2)
+    }
+
+    .bg-mint3 {
+      background: var(--mint-3)
+    }
+
+    .bg-price {
+      background: var(--price-bg)
+    }
+
+    .bg-primary {
+      background: var(--primary)
+    }
+
+    .sh-card {
+      box-shadow: var(--sh-card)
+    }
+
+    .sh-search {
+      box-shadow: var(--sh-search)
+    }
+
+    .sh-modal {
+      box-shadow: var(--sh-modal)
+    }
+
+    .clip {
+      overflow: hidden
+    }
+
+    .pad-0-48 {
+      padding: 0 48px
+    }
+
+    .pad-36-48 {
+      padding: 36px 48px
+    }
+
+    .pad-40-48 {
+      padding: 40px 48px
+    }
+
+    .pad-44-48 {
+      padding: 44px 48px
+    }
+
+    .pad-32-48 {
+      padding: 32px 48px
+    }
+
+    .pad-28-48 {
+      padding: 28px 48px
+    }
+
+    .pad-16 {
+      padding: 16px
+    }
+
+    .pad-20 {
+      padding: 20px
+    }
+
+    .pad-24 {
+      padding: 24px
+    }
+
+    .pad-28 {
+      padding: 28px
+    }
+
+    .pad-32 {
+      padding: 32px
+    }
+
+    .pad-36 {
+      padding: 36px
+    }
+
+    .line {
+      width: 100%;
+      height: 1px;
+      background: var(--line)
+    }
+
+    /* 图片占位：还原设计稿中的灰色占位框 */
+    .ph {
+      background: #E9E9EF;
+      color: #8B8B9C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      letter-spacing: .5px;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-weight: 400
+    }
+
+    .ph-xl {
+      font-size: 28px
+    }
+
+    .ph-l {
+      font-size: 20px
+    }
+
+    .ph-m {
+      font-size: 15px
+    }
+
+    .ph-s {
+      font-size: 12px
+    }
+
+    .ph-xs {
+      font-size: 10px
+    }
+
+    /* pill / chip */
+    .pill {
+      padding: 8px 17px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--mint-3);
+      white-space: nowrap;
+      transition: background .18s, color .18s
+    }
+
+    .pill.on {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--mint-3);
+      white-space: nowrap;
+      transition: background .18s, color .18s
+    }
+
+    .chip.on {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600
+    }
+
+    .badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--mint-2)
+    }
+
+    /* 表单 */
+    .lbl {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      display: block;
+      width: 100%
+    }
+
+    .inp {
+      width: 100%;
+      height: 46px;
+      background: var(--input);
+      border: 1px solid #DCE9E3;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .18s, box-shadow .18s
+    }
+
+    .inp::placeholder {
+      color: var(--hint)
+    }
+
+    .inp:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(31, 122, 97, .12)
+    }
+
+    .ta {
+      width: 100%;
+      height: 126px;
+      background: var(--input);
+      border: 1px solid #DCE9E3;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      resize: vertical;
+      line-height: 1.6
+    }
+
+    .ta::placeholder {
+      color: var(--hint)
+    }
+
+    .ta:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(31, 122, 97, .12)
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: filter .18s, transform .18s
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08)
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px)
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--pill);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .18s
+    }
+
+    .btn-ghost:hover {
+      background: var(--mint)
+    }
+
+    .link {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 500;
+      cursor: pointer
+    }
+
+    .link:hover {
+      text-decoration: underline
+    }
+
+    .ic {
+      display: block;
+      flex-shrink: 0
+    }
+
+    /* ============ 全局头部 ============ */
+    .announce {
+      height: 34px;
+      background: var(--primary);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px
+    }
+
+    .announce .l {
+      color: #E3F5EC
+    }
+
+    .announce .r {
+      color: var(--pill)
+    }
+
+    .hdr {
+      height: 82px;
+      background: #fff;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer
+    }
+
+    .logo-txt {
+      display: flex;
+      flex-direction: column;
+      gap: 1px
+    }
+
+    .logo-name {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2
+    }
+
+    .logo-tag {
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 1px
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 34px
+    }
+
+    .nav-item {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text);
+      cursor: pointer;
+      transition: color .18s;
+      white-space: nowrap
+    }
+
+    .nav-item:hover {
+      color: var(--primary)
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 700
+    }
+
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 18px
+    }
+
+    .hdr-login {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap
+    }
+
+    .hdr-login:hover,
+    .hdr-login.active {
+      color: var(--primary);
+      font-weight: 700
+    }
+
+    .hdr-pub {
+      padding: 11px 20px;
+      background: var(--primary);
+      border-radius: 999px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: filter .18s
+    }
+
+    .hdr-pub:hover {
+      filter: brightness(1.1)
+    }
+
+    /* ============ 全局页脚 ============ */
+    .footer {
+      background: var(--footer);
+      padding: 36px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px
+    }
+
+    .f-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 48px
+    }
+
+    .f-brand {
+      width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .f-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .f-logo-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .f-desc {
+      width: 320px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 22px
+    }
+
+    .f-tagline {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary)
+    }
+
+    .f-col {
+      width: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .f-col-t {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    .f-col-l {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 26px;
+      white-space: pre-line;
+      cursor: pointer
+    }
+
+    .f-col-l:hover {
+      color: var(--primary)
+    }
+
+    .f-qr {
+      width: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px
+    }
+
+    .f-qr-box {
+      width: 110px;
+      height: 110px;
+      border-radius: 8px
+    }
+
+    .f-qr-t {
+      font-size: 12px;
+      color: var(--text)
+    }
+
+    .f-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .f-bottom span {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    /* ============ 页面容器 ============ */
+    .page {
+      display: none
+    }
+
+    .page.active {
+      display: block
+    }
+
+    #stage[data-page="system"] #siteHeader,
+    #stage[data-page="system"] #siteFooter {
+      display: none
+    }
+
+    #siteHeader,
+    #siteFooter {
+      width: 100%
+    }
+
+    /* ============ P1 主页 ============ */
+    .catbar {
+      height: 58px;
+      background: #fff;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .cat-left {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .cat-count {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .hero {
+      height: 390px;
+      background: var(--grad);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px
+    }
+
+    .hero-l {
+      width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px
+    }
+
+    .hero-title {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 52px
+    }
+
+    .hero-sub {
+      width: 560px;
+      font-size: 16px;
+      color: var(--text);
+      line-height: 26px
+    }
+
+    .searchbox {
+      width: 560px;
+      height: 58px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--sh-search)
+    }
+
+    .search-ph {
+      flex: 1;
+      font-size: 14px;
+      color: var(--ink)
+    }
+
+    .search-ph::placeholder {
+      color: var(--muted)
+    }
+
+    .search-btn {
+      height: 42px;
+      padding: 0 24px;
+      background: var(--primary);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .hot {
+      width: 100%;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .hero-r {
+      width: 640px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px
+    }
+
+    .carousel {
+      width: 640px;
+      height: 296px;
+      border-radius: 16px
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--pill);
+      cursor: pointer;
+      transition: width .2s, background .2s
+    }
+
+    .dot.on {
+      width: 28px;
+      background: var(--primary)
+    }
+
+    .trust {
+      height: 86px;
+      background: #fff;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text)
+    }
+
+    .goods {
+      background: var(--bg);
+      padding: 44px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .sec-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .sec-sub {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .grid4 {
+      display: grid;
+      grid-template-columns: repeat(4, 321px);
+      gap: 20px
+    }
+
+    .gcard {
+      width: 321px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--sh-card);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s
+    }
+
+    .gcard:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(28, 74, 59, .12)
+    }
+
+    .gcard-img {
+      width: 100%;
+      height: 190px
+    }
+
+    .gcard-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .gcard-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 21px
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: "Geist", "Inter", Arial, sans-serif
+    }
+
+    .cond {
+      padding: 4px 10px;
+      background: var(--mint);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--primary)
+    }
+
+    .gcard-meta {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .more-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .more-btn {
+      padding: 12px 30px;
+      background: #fff;
+      border: 1px solid var(--pill);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary)
+    }
+
+    .more-btn:hover {
+      background: var(--mint)
+    }
+
+    .cta {
+      height: 160px;
+      background: var(--primary);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .cta-t {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .cta-s {
+      font-size: 14px;
+      color: #CDEBDD
+    }
+
+    .cta-b {
+      padding: 13px 28px;
+      background: #fff;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary)
+    }
+
+    .cta-b:hover {
+      background: var(--mint2)
+    }
+
+    /* ============ P2 注册登录 ============ */
+    .auth-main {
+      height: 760px;
+      display: flex;
+      flex-direction: row
+    }
+
+    .auth-left {
+      width: 620px;
+      height: 760px;
+      background: var(--grad-brand);
+      padding: 64px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px
+    }
+
+    .auth-badge {
+      padding: 7px 14px;
+      background: #fff;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      align-self: flex-start
+    }
+
+    .auth-title {
+      width: 480px;
+      font-size: 36px;
+      font-weight: 700;
+      color: #143D33;
+      line-height: 48px;
+      white-space: pre-line
+    }
+
+    .auth-desc {
+      width: 460px;
+      font-size: 15px;
+      color: #3F6157;
+      line-height: 26px
+    }
+
+    .auth-point {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #2C5145
+    }
+
+    .auth-stat {
+      width: 480px;
+      font-size: 13px;
+      color: #4A7265
+    }
+
+    .auth-right {
+      width: 820px;
+      height: 760px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 0
+    }
+
+    .auth-card {
+      width: 460px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--sh-modal)
+    }
+
+    .tabs {
+      height: 44px;
+      background: var(--mint-3);
+      border-radius: 10px;
+      padding: 4px;
+      display: flex;
+      gap: 4px
+    }
+
+    .tab {
+      flex: 1;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+      cursor: pointer
+    }
+
+    .tab.on {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(28, 74, 59, .08)
+    }
+
+    .card-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .opt-l {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer
+    }
+
+    .submit {
+      width: 100%;
+      height: 48px;
+      background: var(--primary);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .submit:hover {
+      filter: brightness(1.08)
+    }
+
+    .div-row {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .div-row .ln {
+      flex: 1;
+      height: 1px;
+      background: var(--line)
+    }
+
+    .div-row span {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .alt {
+      width: 100%;
+      height: 46px;
+      background: #fff;
+      border: 1px solid var(--pill);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--primary)
+    }
+
+    .alt:hover {
+      background: var(--mint)
+    }
+
+    .reg-tip {
+      width: 100%;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text)
+    }
+
+    .notice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--mint);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--primary)
+    }
+
+    /* ============ P3 商品详情 ============ */
+    .crumb {
+      height: 52px;
+      background: #fff;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .crumb-l {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .crumb-r {
+      font-size: 12px;
+      color: var(--hint)
+    }
+
+    .detail-main {
+      background: var(--bg);
+      padding: 28px 48px;
+      display: flex;
+      flex-direction: row;
+      gap: 40px
+    }
+
+    .detail-l {
+      width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px
+    }
+
+    .detail-img {
+      width: 100%;
+      height: 470px;
+      border-radius: 16px
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 12px
+    }
+
+    .thumb {
+      width: 138px;
+      height: 104px;
+      border-radius: 10px
+    }
+
+    .detail-r {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px
+    }
+
+    .d-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 36px
+    }
+
+    .d-tags {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary)
+    }
+
+    .price-box {
+      background: var(--price-bg);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .price-line {
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .d-price {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: "Geist", "Inter", Arial, sans-serif
+    }
+
+    .d-orig {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .d-save {
+      font-size: 13px;
+      color: #B05A38
+    }
+
+    .spec {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .spec span {
+      font-size: 13px;
+      color: var(--text)
+    }
+
+    .seller {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .seller-av {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px
+    }
+
+    .seller-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px
+    }
+
+    .seller-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    .seller-meta {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .act-row {
+      display: flex;
+      gap: 12px
+    }
+
+    .act-main {
+      flex: 1;
+      height: 52px;
+      background: var(--primary);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .act-main:hover {
+      filter: brightness(1.08)
+    }
+
+    .act-fav {
+      width: 120px;
+      height: 52px;
+      background: #fff;
+      border: 1px solid var(--pill);
+      border-radius: 10px;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .safe-tip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--mint);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--primary)
+    }
+
+    .desc-sec {
+      background: #fff;
+      padding: 36px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px
+    }
+
+    .desc-t {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .desc-p {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 26px
+    }
+
+    .rec {
+      background: var(--bg);
+      padding: 36px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px
+    }
+
+    .rec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .rec-t {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .rcard {
+      width: 321px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .2s
+    }
+
+    .rcard:hover {
+      transform: translateY(-3px)
+    }
+
+    .rcard-img {
+      width: 100%;
+      height: 140px;
+      border-radius: 8px
+    }
+
+    .rcard-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 20px
+    }
+
+    .rcard-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: "Geist", "Inter", Arial, sans-serif
+    }
+
+    /* ============ P4 用户反馈 ============ */
+    .page-hero {
+      background: var(--grad);
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .page-sub {
+      font-size: 15px;
+      color: var(--text)
+    }
+
+    .page-stat {
+      font-size: 13px;
+      color: var(--primary)
+    }
+
+    .fb-main {
+      background: var(--bg);
+      padding: 32px 48px;
+      display: flex;
+      flex-direction: row;
+      gap: 32px
+    }
+
+    .fb-form {
+      width: 820px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: var(--sh-card)
+    }
+
+    .fb-form .submit {
+      height: 50px
+    }
+
+    .fb-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .fb-sub {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .f-upload {
+      width: 100%;
+      height: 110px;
+      background: var(--input);
+      border: 1px solid #DCE9E3;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer
+    }
+
+    .f-upload:hover {
+      border-color: var(--primary)
+    }
+
+    .f-upload-t {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .fb-note {
+      width: 100%;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .fb-aside {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px
+    }
+
+    .info-card {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .info-card-t {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .qa {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 22px;
+      white-space: pre-line
+    }
+
+    .channel {
+      width: 100%;
+      background: var(--mint);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .channel-l {
+      font-size: 13px;
+      color: #2C5145
+    }
+
+    .adopt {
+      background: #fff;
+      padding: 36px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px
+    }
+
+    .adopt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .adopt-t {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .adopt-row {
+      display: flex;
+      gap: 16px
+    }
+
+    .acard {
+      width: 437px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .acard-s {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary)
+    }
+
+    .acard-s.dev {
+      color: var(--accent)
+    }
+
+    .acard-t {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink)
+    }
+
+    .acard-m {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    /* ============ P5 设计规范 ============ */
+    .spec-header {
+      background: var(--primary);
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .spec-h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .spec-h2 {
+      font-size: 14px;
+      color: #CDEBDD
+    }
+
+    .spec-body {
+      background: #fff;
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px
+    }
+
+    .spec-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 16px
+    }
+
+    .spec-t {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .spec-sub {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .sw-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 437px);
+      gap: 16px
+    }
+
+    .sw {
+      width: 437px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .sw-c {
+      width: 100%;
+      height: 64px;
+      border-radius: 10px
+    }
+
+    .sw-t {
+      font-size: 12px;
+      color: var(--text)
+    }
+
+    .font-row {
+      display: flex;
+      align-items: center;
+      gap: 28px
+    }
+
+    .comp-row {
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .comp-btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--primary);
+      color: #fff
+    }
+
+    .comp-btn.sec {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--pill);
+      font-weight: 500
+    }
+
+    .comp-btn.txt {
+      background: none;
+      color: var(--primary);
+      font-weight: 500;
+      padding: 12px 8px
+    }
+
+    .a11y {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 24px
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 437px);
+      gap: 12px
+    }
+
+    .map-card {
+      width: 437px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .map-card.new {
+      background: var(--mint);
+      border-color: var(--pill)
+    }
+
+    .map-t {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    .map-card.new .map-t {
+      color: var(--primary)
+    }
+
+    .map-s {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .map-card.new .map-s {
+      color: #2C5145
+    }
+
+    .map-note {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 22px
+    }
+
+    /* ============ P6 闲置发布 ============ */
+    .pb-hero {
+      background: var(--grad);
+      padding: 36px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .steps {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .step {
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid #DCE9E3;
+      white-space: nowrap
+    }
+
+    .step.on {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      border-color: var(--primary)
+    }
+
+    .step-line {
+      width: 24px;
+      height: 2px;
+      background: var(--pill)
+    }
+
+    .pb-main {
+      background: var(--bg);
+      padding: 32px 48px;
+      display: flex;
+      flex-direction: row;
+      gap: 28px
+    }
+
+    .pb-form {
+      width: 820px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      box-shadow: var(--sh-card)
+    }
+
+    .pb-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .pb-sec-t {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .pb-sec-s {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .two-col {
+      display: flex;
+      gap: 16px
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1
+    }
+
+    .up-row {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .up-main {
+      width: 180px;
+      height: 180px;
+      border-radius: 10px
+    }
+
+    .up-sub {
+      width: 116px;
+      height: 116px;
+      border-radius: 10px
+    }
+
+    .up-note {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .agree {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text)
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px
+    }
+
+    .draft {
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer
+    }
+
+    .draft:hover {
+      color: var(--primary)
+    }
+
+    .btn-sm {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500
+    }
+
+    .btn-sm.ghost {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--pill)
+    }
+
+    .btn-sm.primary {
+      padding: 12px 28px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600
+    }
+
+    .pb-aside {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px
+    }
+
+    .aside-card {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .aside-card.mint {
+      background: var(--mint);
+      border: none
+    }
+
+    .aside-card.soft {
+      background: var(--bg)
+    }
+
+    .aside-t {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .aside-b {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 26px;
+      white-space: pre-line
+    }
+
+    .aside-card.mint .aside-b {
+      color: #2C5145
+    }
+
+    .aside-b.orange {
+      color: var(--accent);
+      line-height: 28px
+    }
+
+    .aside-n {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 20px
+    }
+
+    .pv-card {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column
+    }
+
+    .pv-img {
+      width: 100%;
+      height: 140px
+    }
+
+    .pv-info {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .pv-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 20px
+    }
+
+    .pv-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: "Geist", "Inter", Arial, sans-serif
+    }
+
+    .pv-meta {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .p-trust {
+      height: 86px;
+      background: #fff;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .p-trust span {
+      font-size: 13px;
+      color: var(--text)
+    }
+
+    /* ============ P7 校园圈 ============ */
+    .cm-hero {
+      background: var(--grad);
+      padding: 36px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .cm-main {
+      background: var(--bg);
+      padding: 32px 48px;
+      display: flex;
+      flex-direction: row;
+      gap: 28px
+    }
+
+    .feed {
+      width: 880px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px
+    }
+
+    .post {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .post-top {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .post-av {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px
+    }
+
+    .post-inp {
+      flex: 1;
+      height: 46px;
+      background: var(--input);
+      border: 1px solid #DCE9E3;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none
+    }
+
+    .post-inp::placeholder {
+      color: var(--hint)
+    }
+
+    .post-bot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 18px
+    }
+
+    .tool {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer
+    }
+
+    .tool:hover {
+      color: var(--primary)
+    }
+
+    .post-btn {
+      padding: 10px 22px;
+      background: var(--primary);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .post-btn:hover {
+      filter: brightness(1.08)
+    }
+
+    .feed-card {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .feed-head {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .feed-av {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px
+    }
+
+    .feed-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .feed-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    .feed-meta {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .follow {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer
+    }
+
+    .feed-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 24px
+    }
+
+    .tag-pill {
+      align-self: flex-start;
+      padding: 6px 12px;
+      background: var(--mint);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary)
+    }
+
+    .feed-imgs {
+      display: flex;
+      gap: 12px
+    }
+
+    .feed-img {
+      width: 412px;
+      height: 170px;
+      border-radius: 10px
+    }
+
+    .feed-img-single {
+      width: 100%;
+      height: 180px;
+      border-radius: 10px
+    }
+
+    .feed-act {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .act-group {
+      display: flex;
+      align-items: center;
+      gap: 20px
+    }
+
+    .act-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer
+    }
+
+    .act-item:hover {
+      color: var(--primary)
+    }
+
+    .act-item.on {
+      color: var(--primary)
+    }
+
+    .reply {
+      padding: 10px 14px;
+      background: var(--bg);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text)
+    }
+
+    .cm-count {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .cm-aside {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px
+    }
+
+    .cm-aside .aside-b {
+      line-height: 28px
+    }
+
+    .cm-aside .aside-card.mint .aside-b {
+      line-height: 26px
+    }
+
+    /* ============ 应用外壳：页面导航 dock / toast ============ */
+    #dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9999;
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif
+    }
+
+    #dockBtn {
+      background: rgba(31, 122, 97, .94);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(28, 74, 59, .28);
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    #dockBtn:hover {
+      background: #1F7A61
+    }
+
+    #dockList {
+      display: none;
+      position: absolute;
+      right: 0;
+      bottom: 46px;
+      width: 210px;
+      background: #fff;
+      border: 1px solid #DCE9E3;
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 12px 32px rgba(28, 74, 59, .18);
+      flex-direction: column;
+      gap: 2px
+    }
+
+    #dockList.open {
+      display: flex
+    }
+
+    #dockList a {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #5A6B65;
+      display: flex;
+      justify-content: space-between
+    }
+
+    #dockList a:hover {
+      background: #F0FAF6;
+      color: #1F7A61
+    }
+
+    #dockList a.on {
+      background: #EAF7F1;
+      color: #1F7A61;
+      font-weight: 600
+    }
+
+    #dockList a i {
+      font-style: normal;
+      color: #A3B0AB;
+      font-size: 11px
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 34px;
+      transform: translate(-50%, 14px);
+      background: #1B2B27;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+      z-index: 10000;
+      white-space: nowrap
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ 可复用 SVG 图标（还原设计稿内联矢量） ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 38 38">
+      <rect width="38" height="38" rx="12" fill="#1F7A61" />
+      <path d="M11.5 19.5a7.5 7.5 0 0 1 12.7-5.3l1.7 1.7" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" />
+      <path d="M26 11.5v4.9h-4.9" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M26.5 18.5a7.5 7.5 0 0 1-12.7 5.3l-1.7-1.7" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" />
+      <path d="M12 26.5v-4.9h4.9" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="19" cy="19" r="2.3" fill="#BCE7D6" />
+    </symbol>
+    <symbol id="i-msg" viewBox="0 0 22 22">
+      <rect x="2" y="3.5" width="18" height="13" rx="3.5" stroke="#5A6B65" stroke-width="1.7" fill="none" />
+      <path d="M7 16.5 5.2 20l5.2-3.5" stroke="#5A6B65" stroke-width="1.7" stroke-linecap="round"
+        stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 20 20">
+      <circle cx="9" cy="9" r="6" stroke="#8A9A94" stroke-width="1.8" fill="none" />
+      <path d="M13.5 13.5 18 18" stroke="#8A9A94" stroke-width="1.8" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16">
+      <path d="M3 8h10M9 4l4 4-4 4" stroke="#1F7A61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+        fill="none" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 28 28">
+      <circle cx="14" cy="14" r="14" fill="#DDF3EA" />
+      <path d="M14 7.5l5.5 2v4.8c0 3.7-2.4 5.9-5.5 6.9-3.1-1-5.5-3.2-5.5-6.9V9.5l5.5-2z" stroke="#1F7A61"
+        stroke-width="1.5" fill="none" />
+      <path d="M11.8 14l1.7 1.7 3.2-3.4" stroke="#1F7A61" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 28 28">
+      <circle cx="14" cy="14" r="14" fill="#DDF3EA" />
+      <path d="M14 7.5c-2.8 0-5 2.1-5 4.8 0 3.4 5 8.2 5 8.2s5-4.8 5-8.2c0-2.7-2.2-4.8-5-4.8z" stroke="#1F7A61"
+        stroke-width="1.5" fill="none" />
+      <circle cx="14" cy="12.3" r="1.7" fill="#1F7A61" />
+    </symbol>
+    <symbol id="i-wallet" viewBox="0 0 28 28">
+      <circle cx="14" cy="14" r="14" fill="#DDF3EA" />
+      <rect x="8" y="10" width="12" height="9" rx="2" stroke="#1F7A61" stroke-width="1.5" fill="none" />
+      <path d="M8 13h12" stroke="#1F7A61" stroke-width="1.5" />
+      <circle cx="17" cy="16" r="1" fill="#1F7A61" />
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 28 28">
+      <circle cx="14" cy="14" r="14" fill="#DDF3EA" />
+      <path d="M10.5 12.5A5 5 0 1 1 10.5 17" stroke="#1F7A61" stroke-width="1.5" stroke-linecap="round" fill="none" />
+      <path d="M10.5 9v3.5H14" stroke="#1F7A61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+        fill="none" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 20 20">
+      <circle cx="10" cy="10" r="10" fill="#1F7A61" />
+      <path d="M6 10.2l2.6 2.6L14.2 7.4" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"
+        stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-checkbox" viewBox="0 0 16 16">
+      <rect width="16" height="16" rx="4" fill="#1F7A61" />
+      <path d="M4.5 8.2l2.2 2.2 4.8-4.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-auth" viewBox="0 0 18 18">
+      <path d="M9 2L15.5 5v4.2c0 3.6-2.6 5.8-6.5 6.8-3.9-1-6.5-3.2-6.5-6.8V5L9 2z" stroke="#1F7A61" stroke-width="1.4"
+        fill="none" />
+      <circle cx="9" cy="8" r="1.8" stroke="#1F7A61" stroke-width="1.4" fill="none" />
+      <path d="M6 12.2c.5-1.3 1.6-2 3-2s2.5.7 3 2" stroke="#1F7A61" stroke-width="1.4" fill="none" />
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="7" stroke="#1F7A61" stroke-width="1.4" fill="none" />
+      <path d="M8 7v4" stroke="#1F7A61" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="8" cy="4.8" r="0.9" fill="#1F7A61" />
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 26 26">
+      <rect x="2" y="4" width="22" height="18" rx="3" stroke="#8A9A94" stroke-width="1.6" fill="none" />
+      <circle cx="9" cy="10" r="2" fill="#8A9A94" />
+      <path d="M3 19l6-6 4 4 4-3 6 5" stroke="#8A9A94" stroke-width="1.6" stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 16 16">
+      <rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="#8A9A94" stroke-width="1.4" fill="none" />
+      <circle cx="5.5" cy="6" r="1.2" fill="#8A9A94" />
+      <path d="M2 11.5l3.5-3.5 2.5 2.5 2.5-2 3.5 3" stroke="#8A9A94" stroke-width="1.4" stroke-linejoin="round"
+        fill="none" />
+    </symbol>
+    <symbol id="i-hash" viewBox="0 0 16 16">
+      <path d="M3 5.5h10M2.5 10.5h10M6 2.5L4.5 13.5M10.5 2.5L9 13.5" stroke="#8A9A94" stroke-width="1.4"
+        stroke-linecap="round" fill="none" />
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 16 16">
+      <circle cx="8" cy="5" r="2.5" stroke="#8A9A94" stroke-width="1.4" fill="none" />
+      <path d="M3 13.5c0-2.5 2.2-4 5-4s5 1.5 5 4" stroke="#8A9A94" stroke-width="1.4" stroke-linecap="round"
+        fill="none" />
+    </symbol>
+    <symbol id="i-like" viewBox="0 0 16 16">
+      <path d="M8 13.5S2.5 10.2 2.5 6.4A3.1 3.1 0 0 1 8 4.7a3.1 3.1 0 0 1 5.5 1.7c0 3.8-5.5 7.1-5.5 7.1z"
+        stroke="#8A9A94" stroke-width="1.4" stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-comment" viewBox="0 0 16 16">
+      <rect x="2" y="3.5" width="12" height="9" rx="2" stroke="#8A9A94" stroke-width="1.4" fill="none" />
+      <path d="M5.5 12.5 4.5 14.5l3.5-2" stroke="#8A9A94" stroke-width="1.4" stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-bookmark" viewBox="0 0 16 16">
+      <path d="M4 2.5h8v11L8 11l-4 2.5z" stroke="#8A9A94" stroke-width="1.4" stroke-linejoin="round" fill="none" />
+    </symbol>
+  </svg>
+
+  <div id="stage" data-page="home">
+
+    <!-- ============ 全局头部（P1-P4 / P6 / P7 共用） ============ -->
+    <div id="siteHeader">
+      <div class="announce">
+        <span class="l">毕业季闲置专场开启 · 教材专区低至 1 折，校园认证同学享包邮</span>
+        <span class="r">校园认证&nbsp;&nbsp; · &nbsp;&nbsp;安心交易&nbsp;&nbsp; · &nbsp;&nbsp;帮助中心</span>
+      </div>
+      <div class="hdr">
+        <div class="logo" data-go="home">
+          <svg class="ic" width="38" height="38">
+            <use href="#i-logo" />
+          </svg>
+          <div class="logo-txt"><span class="logo-name">青柚集市</span><span class="logo-tag num">CAMPUS LOOP</span></div>
+        </div>
+        <nav class="nav">
+          <span class="nav-item" data-go="home">首页</span>
+          <span class="nav-item" data-go="detail">逛好物</span>
+          <span class="nav-item" data-go="publish">发布闲置</span>
+          <span class="nav-item" data-go="community">校园圈</span>
+          <span class="nav-item" data-go="feedback">帮助中心</span>
+        </nav>
+        <div class="hdr-right">
+          <svg class="ic" width="22" height="22">
+            <use href="#i-msg" />
+          </svg>
+          <span class="hdr-login" data-go="auth">登录 / 注册</span>
+          <button class="hdr-pub" data-go="publish">发布闲置</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="pages">
+
+      <!-- ==================== P1 主页 ==================== -->
+      <section class="page active" id="page-home">
+        <div class="catbar">
+          <div class="cat-left" data-toggle-group>
+            <button class="pill on">全部好物</button><button class="pill">教材书籍</button>
+            <button class="pill">数码电子</button><button class="pill">宿舍好物</button>
+            <button class="pill">服饰鞋包</button><button class="pill">单车出行</button>
+          </div>
+          <span class="cat-count">共 2,846 件在售&nbsp; · &nbsp;综合排序</span>
+        </div>
+
+        <div class="hero">
+          <div class="hero-l">
+            <div class="badge" style="align-self:flex-start">校园认证 · 只和同校同学交易</div>
+            <h1 class="hero-title">好物不闲置，青春有续集</h1>
+            <p class="hero-sub">同校直交、当面验货。教材 / 数码 / 宿舍好物，低至 1 折就能带走。</p>
+            <div class="searchbox">
+              <svg class="ic" width="20" height="20">
+                <use href="#i-search" />
+              </svg>
+              <input id="homeSearch" class="search-ph" style="border:none;background:none;outline:none;flex:1"
+                placeholder="搜搜看：专业教材、iPad、小台灯…">
+              <button class="search-btn" id="searchBtn">搜索</button>
+            </div>
+            <div class="hot">热门搜索&nbsp;&nbsp;&nbsp; 考研资料&nbsp;&nbsp; 自行车&nbsp;&nbsp; 宿舍神器&nbsp;&nbsp; 毕业甩卖&nbsp;&nbsp;
+              四六级耳机</div>
+          </div>
+          <div class="hero-r">
+            <div class="carousel ph ph-l" id="carouselPh">毕业季专场主视觉</div>
+            <div class="dots" id="dots">
+              <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust">
+          <div class="trust-item"><svg class="ic" width="28" height="28">
+              <use href="#i-shield" />
+            </svg>校园认证 · 实名同学才可见</div>
+          <div class="trust-item"><svg class="ic" width="28" height="28">
+              <use href="#i-pin" />
+            </svg>当面验货 · 校内自提更放心</div>
+          <div class="trust-item"><svg class="ic" width="28" height="28">
+              <use href="#i-wallet" />
+            </svg>担保交易 · 确认收货再付款</div>
+          <div class="trust-item"><svg class="ic" width="28" height="28">
+              <use href="#i-undo" />
+            </svg>7 天无忧 · 有问题随时申诉</div>
+        </div>
+
+        <div class="goods">
+          <div class="sec-head">
+            <div class="col g6">
+              <span class="sec-title">今日好物 · 同校同学在卖</span>
+              <span class="sec-sub">按你的校区与浏览偏好推荐，每件都来自校园认证同学</span>
+            </div>
+            <div class="row g6 link" data-go="detail"><span>查看全部</span><svg class="ic" width="16" height="16">
+                <use href="#i-arrow" />
+              </svg></div>
+          </div>
+          <div class="grid4" id="goodsGrid">
+            <div class="gcard" data-go="detail">
+              <div class="gcard-img ph ph-m">教材书籍实拍</div>
+              <div class="gcard-info">
+                <div class="gcard-name">高等数学 同济第七版 上下册 + 手写笔记</div>
+                <div class="price-row"><span class="price">¥28</span><span class="cond">9 成新</span></div>
+                <div class="gcard-meta">数学学院 · 陈砚舟&nbsp;&nbsp;&nbsp;&nbsp;12 分钟前发布</div>
+              </div>
+            </div>
+            <div class="gcard" data-go="detail">
+              <div class="gcard-img ph ph-m">数码产品实拍</div>
+              <div class="gcard-info">
+                <div class="gcard-name">iPad Air 5 64G 深空灰 含二代笔与保护壳</div>
+                <div class="price-row"><span class="price">¥1,650</span><span class="cond">95 新</span></div>
+                <div class="gcard-meta">设计学院 · 苏晚&nbsp;&nbsp;&nbsp;&nbsp;35 分钟前发布</div>
+              </div>
+            </div>
+            <div class="gcard" data-go="detail">
+              <div class="gcard-img ph ph-m">台灯实拍</div>
+              <div class="gcard-info">
+                <div class="gcard-name">宿舍折叠小台灯 护眼充电款 三档调光</div>
+                <div class="price-row"><span class="price">¥19</span><span class="cond">几乎全新</span></div>
+                <div class="gcard-meta">文学院 · 周柚&nbsp;&nbsp;&nbsp;&nbsp;1 小时前发布</div>
+              </div>
+            </div>
+            <div class="gcard" data-go="detail">
+              <div class="gcard-img ph ph-m">自行车实拍</div>
+              <div class="gcard-info">
+                <div class="gcard-name">捷安特 24 速变速自行车 带锁与车筐</div>
+                <div class="price-row"><span class="price">¥320</span><span class="cond">8 成新</span></div>
+                <div class="gcard-meta">体育学院 · 许知远&nbsp;&nbsp;&nbsp;&nbsp;2 小时前发布</div>
+              </div>
+            </div>
+            <div class="gcard" data-go="detail">
+              <div class="gcard-img ph ph-m">考研资料实拍</div>
+              <div class="gcard-info">
+                <div class="gcard-name">考研英语真题 张剑黄皮书 2005-2025 全套</div>
+                <div class="price-row"><span class="price">¥45</span><span class="cond">9 成新</span></div>
+                <div class="gcard-meta">法学院 · 林见夏&nbsp;&nbsp;&nbsp;&nbsp;3 小时前发布</div>
+              </div>
+            </div>
+            <div class="gcard" data-go="detail">
+              <div class="gcard-img ph ph-m">数码配件实拍</div>
+              <div class="gcard-info">
+                <div class="gcard-name">罗技 MX Master 3 无线鼠标 石墨黑</div>
+                <div class="price-row"><span class="price">¥239</span><span class="cond">9 成新</span></div>
+                <div class="gcard-meta">计算机学院 · 顾屿&nbsp;&nbsp;&nbsp;&nbsp;4 小时前发布</div>
+              </div>
+            </div>
+            <div class="gcard" data-go="detail">
+              <div class="gcard-img ph ph-m">服饰实拍</div>
+              <div class="gcard-info">
+                <div class="gcard-name">北面冲锋衣 M 码 藏青色 三合一</div>
+                <div class="price-row"><span class="price">¥280</span><span class="cond">95 新</span></div>
+                <div class="gcard-meta">商学院 · 沈亦舟&nbsp;&nbsp;&nbsp;&nbsp;5 小时前发布</div>
+              </div>
+            </div>
+            <div class="gcard" data-go="detail">
+              <div class="gcard-img ph ph-m">耳机实拍</div>
+              <div class="gcard-info">
+                <div class="gcard-name">索尼 WH-1000XM4 头戴降噪耳机 铂金银</div>
+                <div class="price-row"><span class="price">¥899</span><span class="cond">9 成新</span></div>
+                <div class="gcard-meta">外国语学院 · 温以宁&nbsp;&nbsp;&nbsp;&nbsp;昨天发布</div>
+              </div>
+            </div>
+          </div>
+          <div class="more-wrap"><button class="more-btn" data-toast="已加载更多同校好物">加载更多好物</button></div>
+        </div>
+
+        <div class="cta">
+          <div class="col g8"><span class="cta-t">有闲置？30 秒发布，同校同学马上看到</span><span
+              class="cta-s">拍张照、填个价，毕业季把好物交给下一位同学</span></div>
+          <button class="cta-b" data-go="publish">去发布闲置</button>
+        </div>
+      </section>
+
+      <!-- ==================== P2 注册登录 ==================== -->
+      <section class="page" id="page-auth">
+        <div class="auth-main">
+          <div class="auth-left">
+            <div class="auth-badge">CAMPUS ONLY · 仅面向在校同学</div>
+            <div class="auth-title">闲置不浪费，
+              好物有下一站</div>
+            <div class="auth-desc">用一次登录，把用不上的东西交给需要的同学，也把预算留给更想要的体验。</div>
+            <div class="auth-point"><svg class="ic" width="20" height="20">
+                <use href="#i-check" />
+              </svg>校园实名认证，交易对象都是同校同学</div>
+            <div class="auth-point"><svg class="ic" width="20" height="20">
+                <use href="#i-check" />
+              </svg>校内当面验货，自提点覆盖各宿舍区</div>
+            <div class="auth-point"><svg class="ic" width="20" height="20">
+                <use href="#i-check" />
+              </svg>毕业季循环计划，让好物多读几年书</div>
+            <div class="auth-stat">已有 12,480 位同学加入 · 累计成交 38,612 件</div>
+          </div>
+          <div class="auth-right">
+            <div class="auth-card">
+              <div class="tabs" id="authTabs">
+                <div class="tab on" data-tab="login">登录</div>
+                <div class="tab" data-tab="register">注册</div>
+              </div>
+              <div class="card-title" id="authCardTitle">欢迎回来</div>
+              <div class="card-sub" id="authCardSub">用校园邮箱或学号登录，继续逛同校好物</div>
+              <label class="lbl">校园邮箱 / 学号</label>
+              <input class="inp" placeholder="name@campus.edu.cn 或 学号">
+              <label class="lbl">密码</label>
+              <input class="inp" type="password" placeholder="请输入 6-20 位密码">
+              <div class="opt-row">
+                <div class="opt-l" id="remember"><svg class="ic" width="16" height="16">
+                    <use href="#i-checkbox" />
+                  </svg>记住我</div>
+                <span class="link" data-toast="重置链接已发送至校园邮箱">忘记密码？</span>
+              </div>
+              <button class="submit" id="loginSubmit">登录</button>
+              <div class="div-row"><span class="ln"></span><span>或</span><span class="ln"></span></div>
+              <button class="alt"><svg class="ic" width="18" height="18">
+                  <use href="#i-auth" />
+                </svg>校园统一身份认证登录</button>
+              <div class="reg-tip">还没有账号？&nbsp;&nbsp;&nbsp;<span class="link" id="toRegister">立即注册</span></div>
+              <div class="notice"><svg class="ic" width="16" height="16">
+                  <use href="#i-info" />
+                </svg>首次登录需完成校园认证，平台仅向在校学生开放</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P3 商品详情 ==================== -->
+      <section class="page" id="page-detail">
+        <div class="crumb"><span class="crumb-l">首页&nbsp;&nbsp; / &nbsp;&nbsp;数码电子&nbsp;&nbsp; / &nbsp;&nbsp;iPad Air 5
+            64G 深空灰</span><span class="crumb-r">商品编号 QY-20261207-1842</span></div>
+        <div class="detail-main">
+          <div class="detail-l">
+            <div class="detail-img ph ph-xl">商品主图 · iPad</div>
+            <div class="thumbs">
+              <div class="thumb ph ph-m">细节图 1</div>
+              <div class="thumb ph ph-m">细节图 2</div>
+              <div class="thumb ph ph-m">细节图 3</div>
+              <div class="thumb ph ph-m">细节图 4</div>
+            </div>
+          </div>
+          <div class="detail-r">
+            <div class="d-title">iPad Air 5 64G 深空灰 含二代笔与保护壳</div>
+            <div class="d-tags">95 新&nbsp;&nbsp;&nbsp; · &nbsp;&nbsp;&nbsp;校园认证卖家&nbsp;&nbsp;&nbsp; ·
+              &nbsp;&nbsp;&nbsp;支持当面验货</div>
+            <div class="price-box">
+              <div class="price-line"><span class="d-price">¥1,650</span><span class="d-orig">全新参考价 ¥4,799</span></div>
+              <div class="d-save">比买全新省约 ¥3,149&nbsp; · &nbsp;同校当面交易，不用等快递</div>
+            </div>
+            <div class="spec"><span>成色&nbsp;&nbsp; 95 新&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ·
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;交易方式&nbsp;&nbsp; 校内自提 / 当面验货</span><span>校区&nbsp;&nbsp;
+                东湖校区&nbsp;&nbsp;&nbsp;&nbsp; · &nbsp;&nbsp;&nbsp;&nbsp;发布时间&nbsp;&nbsp; 今天 09:42</span></div>
+            <div class="seller">
+              <div class="seller-av ph ph-xs">卖家头像</div>
+              <div class="seller-info"><span class="seller-name">苏晚 · 设计学院</span><span class="seller-meta">校园认证&nbsp; ·
+                  &nbsp;信用 4.9&nbsp; · &nbsp;已成交 23 单</span></div>
+              <span class="link" data-toast="正在打开卖家主页">查看主页</span>
+            </div>
+            <div class="act-row"><button class="act-main" data-toast="已向卖家发起联系">我想要 · 联系卖家</button><button
+                class="act-fav" id="favBtn">收藏</button></div>
+            <div class="safe-tip"><svg class="ic" width="16" height="16">
+                <use href="#i-info" />
+              </svg>建议在校内自提点当面验货，平台担保交易，确认无误后再付款</div>
+          </div>
+        </div>
+        <div class="desc-sec">
+          <div class="desc-t">宝贝描述</div>
+          <div class="desc-p">自用两年，平时主要用来记笔记、看课件和画草图，全程带壳贴膜。电池健康 92%，无磕碰、无维修，屏幕无划痕。随机器附赠 Apple Pencil
+            二代、原装保护壳和包装盒，购机发票还在。毕业搬家实在带不走，优先出给同校同学，可在图书馆东门自提点当面验货，价格好商量。</div>
+        </div>
+        <div class="rec">
+          <div class="rec-head"><span class="rec-t">同校同学还在看</span><span class="link" data-toast="已为你换一批推荐">换一批</span>
+          </div>
+          <div class="grid4">
+            <div class="rcard">
+              <div class="rcard-img ph ph-m">推荐商品</div>
+              <div class="rcard-name">机械键盘 87 键 茶轴 白光</div>
+              <div class="rcard-price">¥168</div>
+            </div>
+            <div class="rcard">
+              <div class="rcard-img ph ph-m">推荐商品</div>
+              <div class="rcard-name">线性代数 教材 + 习题全解</div>
+              <div class="rcard-price">¥22</div>
+            </div>
+            <div class="rcard">
+              <div class="rcard-img ph ph-m">推荐商品</div>
+              <div class="rcard-name">小米台灯 2 护眼版 可折叠</div>
+              <div class="rcard-price">¥55</div>
+            </div>
+            <div class="rcard">
+              <div class="rcard-img ph ph-m">推荐商品</div>
+              <div class="rcard-name">Kindle Paperwhite 4 8G</div>
+              <div class="rcard-price">¥320</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P4 用户反馈 ==================== -->
+      <section class="page" id="page-feedback">
+        <div class="page-hero">
+          <div class="badge" style="align-self:flex-start">FEEDBACK · 我们真的会看</div>
+          <div class="page-title">你的每一条建议，都在让青柚更好</div>
+          <div class="page-sub">遇到不好用的地方、想到更顺手的功能，或者只是想夸一句，都欢迎告诉我们。</div>
+          <div class="page-stat">平均 24 小时内回复&nbsp;&nbsp; · &nbsp;&nbsp;本学期已采纳 186 条同学建议</div>
+        </div>
+        <div class="fb-main">
+          <div class="fb-form">
+            <div class="fb-title">说说你遇到的问题或想法</div>
+            <div class="fb-sub">带 * 为必填项，我们会认真读完每一条反馈</div>
+            <label class="lbl">反馈类型 *</label>
+            <div class="row g9" data-toggle-group>
+              <button class="chip on">功能建议</button><button class="chip">交易问题</button><button class="chip">商品举报</button>
+              <button class="chip">校园认证</button><button class="chip">其他</button>
+            </div>
+            <label class="lbl">一句话标题 *</label>
+            <input class="inp" placeholder="例如：希望按宿舍楼筛选附近的自提点">
+            <label class="lbl">详细描述 *</label>
+            <textarea class="ta" placeholder="说说具体场景、你希望怎么改进……（不少于 10 字）"></textarea>
+            <label class="lbl">添加截图（选填）</label>
+            <div class="f-upload" data-toast="选择图片：最多 3 张"><svg class="ic" width="26" height="26">
+                <use href="#i-upload" />
+              </svg><span class="f-upload-t">点击上传或拖拽图片到这里，最多 3 张</span></div>
+            <label class="lbl">联系方式（选填）</label>
+            <input class="inp" placeholder="校园邮箱 / 手机号，方便我们回复你">
+            <button class="submit" data-toast="反馈已提交，我们会在 24 小时内回复">提交反馈</button>
+            <div class="fb-note">提交即表示同意《隐私说明》，我们不会向卖家公开你的联系方式</div>
+          </div>
+          <div class="fb-aside">
+            <div class="info-card">
+              <div class="info-card-t">常见问题</div>
+              <div class="qa">Q&nbsp; 反馈多久会有回复？
+                A&nbsp; 工作日 24 小时内回复，复杂问题会先同步处理进度。</div>
+              <div class="qa">Q&nbsp; 可以举报违规商品吗？
+                A&nbsp; 选择「商品举报」并填写商品编号，我们会优先核查。</div>
+              <div class="qa">Q&nbsp; 建议被采纳后会有通知吗？
+                A&nbsp; 会，站内消息会同步上线时间与改动说明。</div>
+            </div>
+            <div class="channel">
+              <div class="info-card-t">其他反馈渠道</div>
+              <div class="channel-l">邮箱&nbsp;&nbsp;&nbsp; hi@qingyou.campus</div>
+              <div class="channel-l">服务台&nbsp;&nbsp;&nbsp; 大学生活动中心 203 室</div>
+              <div class="channel-l">在线客服&nbsp;&nbsp;&nbsp; 工作日 09:00 - 21:00</div>
+            </div>
+          </div>
+        </div>
+        <div class="adopt">
+          <div class="adopt-head"><span class="adopt-t">最近被采纳的建议</span><span class="link"
+              data-toast="正在打开全部建议">查看全部</span></div>
+          <div class="adopt-row">
+            <div class="acard"><span class="acard-s">已上线</span><span class="acard-t">按宿舍楼筛选附近的自提点</span><span
+                class="acard-m">来自 土木学院 · 何同学&nbsp;&nbsp; · &nbsp;&nbsp;11 月上线</span></div>
+            <div class="acard"><span class="acard-s">已上线</span><span class="acard-t">教材专区增加「按课程匹配」</span><span
+                class="acard-m">来自 数学学院 · 陈砚舟&nbsp;&nbsp; · &nbsp;&nbsp;10 月上线</span></div>
+            <div class="acard"><span class="acard-s dev">开发中</span><span class="acard-t">交易完成后可查看同校互评信誉</span><span
+                class="acard-m">来自 法学院 · 林见夏&nbsp;&nbsp; · &nbsp;&nbsp;预计 1 月上线</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P5 设计规范 ==================== -->
+      <section class="page" id="page-system">
+        <div class="spec-header">
+          <div class="spec-h1">青柚集市 · 界面设计规范</div>
+          <div class="spec-h2">Design System v1.0&nbsp;&nbsp; · &nbsp;&nbsp;2026.12&nbsp;&nbsp; ·
+            &nbsp;&nbsp;面向在校大学生&nbsp;&nbsp; · &nbsp;&nbsp;Web 1440px</div>
+        </div>
+        <div class="spec-body">
+          <div class="spec-sec">
+            <div class="spec-t">01&nbsp; · &nbsp;色彩系统&nbsp; COLOR</div>
+            <div class="spec-sub">单一薄荷绿主色搭配珊瑚橙点缀，中性色统一偏绿灰；正文与背景对比度均满足 WCAG AA 4.5:1。</div>
+            <div class="sw-grid">
+              <div class="sw">
+                <div class="sw-c" style="background:#1F7A61"></div>
+                <div class="sw-t">主色 Primary&nbsp;&nbsp;&nbsp; #1F7A61&nbsp;&nbsp;&nbsp; 按钮 / 链接 / 激活态</div>
+              </div>
+              <div class="sw">
+                <div class="sw-c" style="background:#3AAE8B"></div>
+                <div class="sw-t">品牌绿 Brand&nbsp;&nbsp;&nbsp; #3AAE8B&nbsp;&nbsp;&nbsp; 图标 / 装饰 / 选中</div>
+              </div>
+              <div class="sw">
+                <div class="sw-c" style="background:#EAF7F1;border:1px solid #E4EEE9"></div>
+                <div class="sw-t">浅薄荷 Mint 50&nbsp;&nbsp;&nbsp; #EAF7F1&nbsp;&nbsp;&nbsp; 标签 / 提示底色</div>
+              </div>
+              <div class="sw">
+                <div class="sw-c" style="background:#E2603A"></div>
+                <div class="sw-t">强调橙 Accent&nbsp;&nbsp;&nbsp; #E2603A&nbsp;&nbsp;&nbsp; 价格 / 关键提示</div>
+              </div>
+              <div class="sw">
+                <div class="sw-c" style="background:#1B2B27"></div>
+                <div class="sw-t">主文字 Ink&nbsp;&nbsp;&nbsp; #1B2B27&nbsp;&nbsp;&nbsp; 标题 / 正文（不用纯黑）</div>
+              </div>
+              <div class="sw">
+                <div class="sw-c" style="background:#E4EEE9"></div>
+                <div class="sw-t">分隔线 Line&nbsp;&nbsp;&nbsp; #E4EEE9&nbsp;&nbsp;&nbsp; 卡片描边 / 分隔线</div>
+              </div>
+            </div>
+          </div>
+          <div class="spec-sec">
+            <div class="spec-t">02&nbsp; · &nbsp;字体系统&nbsp; TYPOGRAPHY</div>
+            <div class="spec-sub">中文 Noto Sans SC，数字与英文 Geist；字阶 12 / 14 / 16 / 20 / 26 / 32 / 40，行高正文 1.6、标题 1.3。</div>
+            <div class="font-row"><span class="t32 w700 c-ink">大标题 32</span><span class="t20 w600 c-ink">区块标题
+                20</span><span class="t14 w400 c-text">正文 14 Regular</span><span class="t12 w400 c-muted">辅助 12</span>
+            </div>
+          </div>
+          <div class="spec-sec">
+            <div class="spec-t">03&nbsp; · &nbsp;组件状态&nbsp; COMPONENTS</div>
+            <div class="comp-row"><span class="comp-btn">主按钮 Primary</span><span class="comp-btn sec">次按钮
+                Secondary</span><span class="comp-btn txt">文字链接 Text Link</span></div>
+          </div>
+          <div class="a11y">无障碍与交互约束&nbsp;&nbsp; · &nbsp;&nbsp;正文对比度 ≥ 4.5:1（主色按钮 #1F7A61 配白字约 5.2:1）&nbsp;&nbsp; ·
+            &nbsp;&nbsp;可点击区域 ≥ 44px&nbsp;&nbsp; · &nbsp;&nbsp;表单标签置于输入框上方，错误提示紧贴字段下方&nbsp;&nbsp; · &nbsp;&nbsp;图标统一使用矢量
+            SVG，不依赖 emoji&nbsp;&nbsp; · &nbsp;&nbsp;键盘焦点态为 2px 主色描边&nbsp;&nbsp; · &nbsp;&nbsp;间距基于 4px 栅格：4 / 8 / 12 /
+            16 / 24 / 32 / 48 / 64</div>
+          <div class="spec-sec">
+            <div class="spec-t">04&nbsp; · &nbsp;页面地图&nbsp; SITEMAP</div>
+            <div class="spec-sub">6 个功能页面 + 1 个规范板，均为 1440px 宽；共用同一套顶部公告条、全局头部与页脚，导航激活态随页面切换。</div>
+            <div class="map-grid">
+              <div class="map-card" data-go="home" style="cursor:pointer">
+                <div class="map-t">P1&nbsp; 主页 Home</div>
+                <div class="map-s">Logo / 导航 / 轮播 / 大搜索 / 商品网格 / CTA</div>
+              </div>
+              <div class="map-card" data-go="auth" style="cursor:pointer">
+                <div class="map-t">P2&nbsp; 注册登录 Auth</div>
+                <div class="map-s">左右分栏 / 校园认证 / 表单与统一身份登录</div>
+              </div>
+              <div class="map-card" data-go="detail" style="cursor:pointer">
+                <div class="map-t">P3&nbsp; 商品详情 Detail</div>
+                <div class="map-s">面包屑 / 主图缩略图 / 价格 / 卖家 / 同校推荐</div>
+              </div>
+              <div class="map-card" data-go="feedback" style="cursor:pointer">
+                <div class="map-t">P4&nbsp; 用户反馈 Feedback</div>
+                <div class="map-s">反馈类型 / 描述 / 截图上传 / 已采纳建议</div>
+              </div>
+              <div class="map-card new" data-go="publish" style="cursor:pointer">
+                <div class="map-t">P6&nbsp; 闲置发布 Publish&nbsp; · &nbsp;NEW</div>
+                <div class="map-s">四步流程 / 三段表单 / 图片上传 / 实时预览</div>
+              </div>
+              <div class="map-card new" data-go="community" style="cursor:pointer">
+                <div class="map-t">P7&nbsp; 校园圈 Community&nbsp; · &nbsp;NEW</div>
+                <div class="map-s">话题导航 / 发帖 / 动态流 / 热门话题与公约</div>
+              </div>
+            </div>
+            <div class="map-note">新增页面沿用同一组色板、字阶、4px 间距栅格与组件状态，「发布闲置」与「校园圈」导航项分别在各页高亮。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P6 闲置发布 ==================== -->
+      <section class="page" id="page-publish">
+        <div class="pb-hero">
+          <div class="badge" style="align-self:flex-start">PUBLISH · 30 秒搞定</div>
+          <div class="page-title">发布一件闲置，交给下一位同学</div>
+          <div class="page-sub">拍张照、填个价，同校同学马上就能看到。信息写得越清楚，成交越快。</div>
+          <div class="steps">
+            <span class="step on">1&nbsp; 填商品信息</span><span class="step-line"></span>
+            <span class="step">2&nbsp; 上传实拍图</span><span class="step-line"></span>
+            <span class="step">3&nbsp; 定价格与交易</span><span class="step-line"></span>
+            <span class="step">4&nbsp; 发布成功</span>
+          </div>
+        </div>
+        <div class="pb-main">
+          <div class="pb-form">
+            <div class="pb-sec">
+              <div class="pb-sec-t">01&nbsp; 商品信息</div>
+              <div class="pb-sec-s">标题与分类决定同校同学能不能搜到你</div>
+              <label class="lbl">商品标题 *</label>
+              <input class="inp" placeholder="例如：高等数学 同济第七版 上下册（含手写笔记）">
+              <label class="lbl">商品分类 *</label>
+              <div class="row g8" data-toggle-group><button class="chip on">教材书籍</button><button
+                  class="chip">数码电子</button><button class="chip">宿舍好物</button><button class="chip">服饰鞋包</button><button
+                  class="chip">单车出行</button><button class="chip">其他</button></div>
+              <label class="lbl">成色 *</label>
+              <div class="row g8" data-toggle-group><button class="chip on">95 新</button><button
+                  class="chip">几乎全新</button><button class="chip">9 成新</button><button class="chip">8 成新</button><button
+                  class="chip">有使用痕迹</button></div>
+              <label class="lbl">详细描述 *</label>
+              <textarea class="ta" style="height:96px" placeholder="说说入手时间、使用情况、有没有瑕疵、随附什么配件……"></textarea>
+            </div>
+            <div class="line"></div>
+            <div class="pb-sec">
+              <div class="pb-sec-t">02&nbsp; 实拍图片</div>
+              <div class="pb-sec-s">实拍图比网图更让同校同学放心，第一张会自动作为封面</div>
+              <div class="up-row">
+                <div class="up-main ph ph-m" data-toast="上传封面图">封面图</div>
+                <div class="up-sub ph ph-s" data-toast="上传细节图 1">细节图 1</div>
+                <div class="up-sub ph ph-s" data-toast="上传细节图 2">细节图 2</div>
+                <div class="up-sub ph ph-s" data-toast="上传细节图 3">细节图 3</div>
+              </div>
+              <div class="up-note">最多 9 张，支持 JPG / PNG；建议光线充足、拍清瑕疵与配件</div>
+            </div>
+            <div class="line"></div>
+            <div class="pb-sec">
+              <div class="pb-sec-t">03&nbsp; 价格与交易</div>
+              <div class="pb-sec-s">定价和自提点写清楚，同学更愿意直接联系你</div>
+              <div class="two-col">
+                <div class="field"><label class="lbl">售价 *</label><input class="inp" placeholder="¥ 0.00"></div>
+                <div class="field"><label class="lbl">原价参考（选填）</label><input class="inp" placeholder="¥ 例如 4,799"></div>
+              </div>
+              <label class="lbl">交易方式 *</label>
+              <div class="row g8" data-toggle-group><button class="chip on">校内自提</button><button
+                  class="chip">当面验货</button><button class="chip">价格可小刀</button><button class="chip">支持校内配送</button>
+              </div>
+              <label class="lbl">自提地点 *</label>
+              <input class="inp" placeholder="例如：东湖校区 图书馆东门自提点">
+              <label class="lbl">联系方式（选填）</label>
+              <input class="inp" placeholder="校园邮箱 / 手机号，仅买家可见">
+            </div>
+            <div class="agree"><svg class="ic" width="16" height="16">
+                <use href="#i-checkbox" />
+              </svg>我已阅读并同意《发布规范》与《平台规则》，承诺商品信息真实</div>
+            <div class="btn-row"><span class="draft" data-toast="已存为草稿">存为草稿</span><button class="btn-sm ghost"
+                data-toast="正在生成商品预览">预览</button><button class="btn-sm primary" data-toast="发布成功！商品已提交审核">确认发布</button>
+            </div>
+          </div>
+          <div class="pb-aside">
+            <div class="aside-card">
+              <div class="aside-t">发布后长这样</div>
+              <div class="pv-card">
+                <div class="pv-img ph ph-m">商品封面预览</div>
+                <div class="pv-info">
+                  <div class="pv-name">高等数学 同济第七版 上下册 + 手写笔记</div>
+                  <div class="pv-price">¥28</div>
+                  <div class="pv-meta">9 成新 · 数学学院 · 陈砚舟</div>
+                </div>
+              </div>
+              <div class="aside-n">预览仅你可见，确认发布后才会对同校同学展示</div>
+            </div>
+            <div class="aside-card mint">
+              <div class="aside-t">发布小贴士</div>
+              <div class="aside-b">拍照&nbsp;&nbsp; 白天靠窗拍，正面与瑕疵各一张
+                标题&nbsp;&nbsp; 品类 + 品牌 + 关键规格，别只写「自用出」
+                定价&nbsp;&nbsp; 参考同校在售，教材一般 1-3 折
+                描述&nbsp;&nbsp; 写清入手时间、使用痕迹与随附配件</div>
+            </div>
+            <div class="aside-card" style="gap:10px">
+              <div class="aside-t">为什么同学更愿意买</div>
+              <div class="aside-b" style="line-height:26px">· 校园认证实名发布，买家看得见学院与信用
+                · 校内自提点覆盖各宿舍区，当面验货更放心
+                · 平台担保交易，确认收货后货款才到账户</div>
+            </div>
+            <div class="aside-card" style="gap:10px">
+              <div class="aside-t">同校在售参考</div>
+              <div class="aside-b orange">高等数学 同济第七版&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ¥22 - ¥35
+                线性代数 教材 + 习题&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ¥18 - ¥28
+                考研英语真题全套&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ¥40 - ¥60</div>
+              <div class="aside-n">取近 30 天同校成交价区间，帮你定得更合理</div>
+            </div>
+            <div class="aside-card soft">
+              <div class="aside-t">发布常见问题</div>
+              <div class="aside-b">Q&nbsp; 可以修改已发布的商品吗？
+                A&nbsp; 可以，在「我的发布」里随时改价与描述。
+
+                Q&nbsp; 审核没通过怎么办？
+                A&nbsp; 会站内消息说明原因，修改后可重新提交。</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-trust"><span>实名发布 · 仅校园认证同学可上架</span><span>10 分钟审核 · 违规商品不上架</span><span>担保交易 · 确认收货再付款</span>
+        </div>
+      </section>
+
+      <!-- ==================== P7 校园圈 ==================== -->
+      <section class="page" id="page-community">
+        <div class="cm-hero">
+          <div class="badge" style="align-self:flex-start">CAMPUS CIRCLE · 只和同校同学聊</div>
+          <div class="page-title">校园圈 · 同校同学在聊什么</div>
+          <div class="page-sub">找搭子、问问题、晒好物、捡回丢的东西。这里只有经过校园认证的同校同学。</div>
+          <div class="page-stat">今日 328 条新动态&nbsp;&nbsp; · &nbsp;&nbsp;本周 6 个热门话题&nbsp;&nbsp; · &nbsp;&nbsp;12,480 位同学在线
+          </div>
+        </div>
+        <div class="catbar">
+          <div class="cat-left" data-toggle-group><button class="pill on">全部动态</button><button
+              class="pill">找搭子</button><button class="pill">求助问答</button><button class="pill">好物话题</button><button
+              class="pill">失物招领</button><button class="pill">社团招新</button></div>
+          <span class="cm-count">共 2,846 条动态&nbsp; · &nbsp;按最新发布</span>
+        </div>
+        <div class="cm-main">
+          <div class="feed">
+            <div class="post">
+              <div class="post-top">
+                <div class="post-av ph ph-xs">我的头像</div><input class="post-inp" placeholder="今天想和同校同学聊点什么？">
+              </div>
+              <div class="post-bot">
+                <div class="tools"><span class="tool"><svg class="ic" width="16" height="16">
+                      <use href="#i-image" />
+                    </svg>发图片</span><span class="tool"><svg class="ic" width="16" height="16">
+                      <use href="#i-hash" />
+                    </svg>加话题</span><span class="tool"><svg class="ic" width="16" height="16">
+                      <use href="#i-user" />
+                    </svg>找搭子</span></div>
+                <button class="post-btn" data-toast="动态已发布，同校同学马上能看到">发布动态</button>
+              </div>
+            </div>
+
+            <div class="feed-card">
+              <div class="feed-head">
+                <div class="feed-av ph ph-xs">周柚头像</div>
+                <div class="feed-info"><span class="feed-name">周柚 · 文学院</span><span class="feed-meta">20 分钟前 · 东湖校区 ·
+                    校园认证</span></div><span class="follow">+ 关注</span>
+              </div>
+              <div class="feed-text">毕业打包整理出一批教材和宿舍好物，清单放在评论区了。有需要的同校同学可以留言，周末我都在图书馆东门自提点，当面验货更放心。</div>
+              <div class="tag-pill">#毕业季甩卖</div>
+              <div class="feed-imgs">
+                <div class="feed-img ph ph-l">闲置清单实拍</div>
+                <div class="feed-img ph ph-l">教材实拍</div>
+              </div>
+              <div class="feed-act">
+                <div class="act-group"><span class="act-item"><svg class="ic" width="16" height="16">
+                      <use href="#i-like" />
+                    </svg><b class="num w500">128</b></span><span class="act-item"><svg class="ic" width="16"
+                      height="16">
+                      <use href="#i-comment" />
+                    </svg><b class="num w500">24</b></span><span class="act-item"><svg class="ic" width="16"
+                      height="16">
+                      <use href="#i-bookmark" />
+                    </svg><b class="num w500">9</b></span></div><span class="link">查看全部 24 条评论</span>
+              </div>
+            </div>
+
+            <div class="feed-card">
+              <div class="feed-head">
+                <div class="feed-av ph ph-xs">陈砚舟头像</div>
+                <div class="feed-info"><span class="feed-name">陈砚舟 · 数学学院</span><span class="feed-meta">1 小时前 · 中心校区 ·
+                    校园认证</span></div>
+              </div>
+              <div class="feed-text">找考研数学搭子，每天早八到图书馆三楼，互相打卡监督进度。有意向的同学在评论区扣 1，我拉个小群，顺便把去年整理的真题清单共享出来。</div>
+              <div class="tag-pill">#找搭子</div>
+              <div class="reply">置顶回复 · 已有 12 位同学留言：算我一个，明早八点图书馆三楼见～</div>
+              <div class="feed-act">
+                <div class="act-group"><span class="act-item"><svg class="ic" width="16" height="16">
+                      <use href="#i-like" />
+                    </svg><b class="num w500">86</b></span><span class="act-item"><svg class="ic" width="16"
+                      height="16">
+                      <use href="#i-comment" />
+                    </svg><b class="num w500">12</b></span><span class="act-item"><svg class="ic" width="16"
+                      height="16">
+                      <use href="#i-bookmark" />
+                    </svg><b class="num w500">4</b></span></div>
+              </div>
+            </div>
+
+            <div class="feed-card">
+              <div class="feed-head">
+                <div class="feed-av ph ph-xs">林见夏头像</div>
+                <div class="feed-info"><span class="feed-name">林见夏 · 法学院</span><span class="feed-meta">3 小时前 · 东湖校区 ·
+                    校园认证</span></div>
+              </div>
+              <div class="feed-text">昨天在二食堂捡到一串钥匙，挂着青柚集市的小挂件。已经交到二食堂服务台了，失主可以说下钥匙特征去领取，别跑空～</div>
+              <div class="tag-pill">#失物招领</div>
+              <div class="feed-img-single ph ph-l">钥匙实拍</div>
+              <div class="feed-act">
+                <div class="act-group"><span class="act-item"><svg class="ic" width="16" height="16">
+                      <use href="#i-like" />
+                    </svg><b class="num w500">57</b></span><span class="act-item"><svg class="ic" width="16"
+                      height="16">
+                      <use href="#i-comment" />
+                    </svg><b class="num w500">8</b></span><span class="act-item"><svg class="ic" width="16" height="16">
+                      <use href="#i-bookmark" />
+                    </svg><b class="num w500">2</b></span></div>
+              </div>
+            </div>
+            <div class="more-wrap"><button class="more-btn" data-toast="已加载更多动态">加载更多动态</button></div>
+          </div>
+          <div class="cm-aside">
+            <div class="aside-card">
+              <div class="aside-t">本周热门话题</div>
+              <div class="aside-b">01&nbsp;&nbsp;
+                #毕业季甩卖&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.2k 讨论
+                02&nbsp;&nbsp; #考研搭子&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                986 讨论
+                03&nbsp;&nbsp; #食堂测评&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                742 讨论
+                04&nbsp;&nbsp; #失物招领&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                518 讨论
+                05&nbsp;&nbsp; #选课避坑&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                396 讨论</div>
+              <div class="link" data-toast="正在打开全部话题">查看全部话题 →</div>
+            </div>
+            <div class="aside-card mint">
+              <div class="aside-t">校园公告</div>
+              <div class="aside-b">· 东湖校区新增 2 个自提点，本周起启用
+                · 毕业季循环计划开放报名，教材专区可置顶
+                · 校园认证审核时长缩短至 10 分钟</div>
+            </div>
+            <div class="aside-card">
+              <div class="aside-t">本周活跃同学</div>
+              <div class="aside-b">周柚&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 文学院&nbsp;&nbsp; · &nbsp;&nbsp;发布 18 条
+                陈砚舟&nbsp;&nbsp;&nbsp;&nbsp; 数学学院&nbsp;&nbsp; · &nbsp;&nbsp;发布 14 条
+                林见夏&nbsp;&nbsp;&nbsp;&nbsp; 法学院&nbsp;&nbsp; · &nbsp;&nbsp;发布 11 条</div>
+            </div>
+            <div class="aside-card">
+              <div class="aside-t">圈子公约</div>
+              <div class="aside-b" style="line-height:24px">友善交流，不发布违规商品与代购广告；
+                交易请走平台担保，不私下转账；
+                尊重隐私，不公开他人联系方式。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ 全局页脚（P1-P4 / P6 / P7 共用） ============ -->
+    <div id="siteFooter">
+      <div class="footer">
+        <div class="f-top">
+          <div class="f-brand">
+            <div class="f-logo"><svg class="ic" width="32" height="32">
+                <use href="#i-logo" />
+              </svg><span class="f-logo-name">青柚集市</span></div>
+            <div class="f-desc">只做同校同学之间的闲置循环。让好物多读几年书，也让每一笔预算花得更值。</div>
+            <div class="f-tagline">校园认证&nbsp;&nbsp; · &nbsp;&nbsp;学生自营&nbsp;&nbsp; · &nbsp;&nbsp;当面交易</div>
+          </div>
+          <div class="f-col">
+            <div class="f-col-t">逛好物</div>
+            <div class="f-col-l" data-go="detail">教材书籍
+              数码电子
+              宿舍好物
+              服饰鞋包
+              单车出行</div>
+          </div>
+          <div class="f-col">
+            <div class="f-col-t">关于青柚</div>
+            <div class="f-col-l">平台规则
+              校园认证
+              安全交易
+              毕业季循环计划</div>
+          </div>
+          <div class="f-col">
+            <div class="f-col-t">帮助支持</div>
+            <div class="f-col-l">帮助中心
+              意见反馈
+              联系客服
+              交易纠纷申诉</div>
+          </div>
+          <div class="f-qr">
+            <div class="f-qr-box ph ph-s">校园圈二维码</div>
+            <div class="f-qr-t">扫码加入校园圈</div>
+          </div>
+        </div>
+        <div class="line"></div>
+        <div class="f-bottom"><span>© 2026 青柚集市 Campus Loop · 由在校同学共同维护</span><span>用户协议&nbsp;&nbsp; ·
+            &nbsp;&nbsp;隐私说明&nbsp;&nbsp; · &nbsp;&nbsp;平台规则&nbsp;&nbsp; · &nbsp;&nbsp;<a data-go="feedback"
+              style="cursor:pointer">意见反馈</a>&nbsp;&nbsp; · &nbsp;&nbsp;<a data-go="system"
+              style="cursor:pointer">设计规范</a></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ 应用层控制：页面导航 / 缩放 / 交互 ============ -->
+  <div id="dock">
+    <button id="dockBtn"><span>页面导航</span><span id="dockCurrent">P1 主页</span><span>▾</span></button>
+    <div id="dockList">
+      <a href="#home" data-go="home">P1 主页 Home<i>Home</i></a>
+      <a href="#auth" data-go="auth">P2 注册登录<i>Auth</i></a>
+      <a href="#detail" data-go="detail">P3 商品详情<i>Detail</i></a>
+      <a href="#feedback" data-go="feedback">P4 用户反馈<i>Feedback</i></a>
+      <a href="#system" data-go="system">P5 设计规范<i>System</i></a>
+      <a href="#publish" data-go="publish">P6 闲置发布<i>Publish</i></a>
+      <a href="#community" data-go="community">P7 校园圈<i>Community</i></a>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      var BASE_W = 1440;
+      var PAGES = [
+        { id: 'home', label: 'P1 主页', nav: 'home' },
+        { id: 'auth', label: 'P2 注册登录', nav: 'auth' },
+        { id: 'detail', label: 'P3 商品详情', nav: 'detail' },
+        { id: 'feedback', label: 'P4 用户反馈', nav: 'feedback' },
+        { id: 'system', label: 'P5 设计规范', nav: null },
+        { id: 'publish', label: 'P6 闲置发布', nav: 'publish' },
+        { id: 'community', label: 'P7 校园圈', nav: 'community' }
+      ];
+      var stage = document.getElementById('stage');
+      var dockList = document.getElementById('dockList');
+      var dockCurrent = document.getElementById('dockCurrent');
+      var toastEl = document.getElementById('toast');
+      var toastTimer;
+
+      /* ---- 等比缩放：以 1440px 原始画布为基准 ---- */
+      function fit() {
+        var s = window.innerWidth / BASE_W;
+        if (s < 0.25) s = 0.25;
+        if (s > 2) s = 2;
+        stage.style.zoom = s;
+      }
+      fit();
+      window.addEventListener('resize', fit);
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      /* ---- 页面切换 ---- */
+      function showPage(id, push) {
+        var cfg = null;
+        for (var i = 0; i < PAGES.length; i++) { if (PAGES[i].id === id) { cfg = PAGES[i]; break; } }
+        if (!cfg) cfg = PAGES[0];
+        id = cfg.id;
+
+        var pages = document.querySelectorAll('.page');
+        for (var j = 0; j < pages.length; j++) pages[j].classList.toggle('active', pages[j].id === 'page-' + id);
+        stage.setAttribute('data-page', id);
+
+        var navItems = document.querySelectorAll('.nav-item');
+        for (var k = 0; k < navItems.length; k++) {
+          navItems[k].classList.toggle('active', navItems[k].getAttribute('data-go') === cfg.nav);
+        }
+        var loginLink = document.querySelector('.hdr-login');
+        loginLink.classList.toggle('active', cfg.nav === 'auth');
+
+        var links = dockList.querySelectorAll('a');
+        for (var m = 0; m < links.length; m++) links[m].classList.toggle('on', links[m].getAttribute('data-go') === id);
+        dockCurrent.textContent = cfg.label;
+
+        if (push !== false) { try { history.replaceState(null, '', '#' + id); } catch (e) { } }
+        window.scrollTo(0, 0);
+      }
+
+      /* 所有 data-go 元素统一跳转 */
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-go]');
+        if (el) {
+          e.preventDefault();
+          showPage(el.getAttribute('data-go'));
+          dockList.classList.remove('open');
+          return;
+        }
+        var t = e.target.closest('[data-toast]');
+        if (t) { toast(t.getAttribute('data-toast')); }
+      });
+
+      document.getElementById('dockBtn').addEventListener('click', function (e) {
+        e.stopPropagation();
+        dockList.classList.toggle('open');
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('#dock')) dockList.classList.remove('open');
+      });
+
+      /* 键盘 ← → 切换页面（输入框内不触发） */
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target.tagName || '').toUpperCase();
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          var hash = location.hash.replace('#', '') || 'home';
+          var idx = 0;
+          for (var i = 0; i < PAGES.length; i++) { if (PAGES[i].id === hash) { idx = i; break; } }
+          idx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + PAGES.length) % PAGES.length;
+          showPage(PAGES[idx].id);
+        }
+      });
+
+      /* ---- 分组单选：分类 / 类型 / 成色 / 交易方式 ---- */
+      document.querySelectorAll('[data-toggle-group]').forEach(function (group) {
+        group.addEventListener('click', function (e) {
+          var btn = e.target.closest('.pill,.chip');
+          if (!btn) return;
+          group.querySelectorAll('.pill,.chip').forEach(function (b) { b.classList.remove('on'); });
+          btn.classList.add('on');
+        });
+      });
+
+      /* ---- 首页轮播指示点 ---- */
+      var slides = ['毕业季专场主视觉', '教材专区 1 折起', '数码好物 当面验货', '宿舍好物 循环计划'];
+      var dots = document.getElementById('dots');
+      if (dots) {
+        dots.addEventListener('click', function (e) {
+          if (!e.target.classList.contains('dot')) return;
+          var ds = dots.querySelectorAll('.dot');
+          var idx = Array.prototype.indexOf.call(ds, e.target);
+          ds.forEach(function (d) { d.classList.remove('on'); });
+          e.target.classList.add('on');
+          document.getElementById('carouselPh').textContent = slides[idx];
+        });
+      }
+      document.getElementById('searchBtn').addEventListener('click', function () {
+        showPage('detail');
+        toast('正在为你搜索同校好物');
+      });
+      document.getElementById('homeSearch').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { showPage('detail'); toast('正在为你搜索同校好物'); }
+      });
+
+      /* ---- 登录 / 注册 Tab ---- */
+      var tabs = document.getElementById('authTabs');
+      function setTab(name) {
+        tabs.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-tab') === name); });
+        document.getElementById('authCardTitle').textContent = name === 'login' ? '欢迎回来' : '加入青柚集市';
+        document.getElementById('authCardSub').textContent = name === 'login' ? '用校园邮箱或学号登录，继续逛同校好物' : '完成校园认证，即可发布闲置与逛同校好物';
+        document.getElementById('loginSubmit').textContent = name === 'login' ? '登录' : '注册并认证';
+      }
+      tabs.addEventListener('click', function (e) {
+        var t = e.target.closest('.tab');
+        if (t) setTab(t.getAttribute('data-tab'));
+      });
+      document.getElementById('toRegister').addEventListener('click', function () { setTab('register'); });
+      document.getElementById('loginSubmit').addEventListener('click', function () {
+        var isLogin = tabs.querySelector('.tab.on').getAttribute('data-tab') === 'login';
+        toast(isLogin ? '登录成功，欢迎回来' : '注册信息已提交，请完成校园认证');
+      });
+      document.getElementById('remember').addEventListener('click', function () {
+        this.style.opacity = this.style.opacity === '0.5' ? '1' : '0.5';
+      });
+
+      /* ---- 收藏 / 点赞 ---- */
+      var fav = document.getElementById('favBtn');
+      if (fav) fav.addEventListener('click', function () {
+        var on = this.textContent === '已收藏';
+        this.textContent = on ? '收藏' : '已收藏';
+        this.style.background = on ? '#fff' : '#EAF7F1';
+        toast(on ? '已取消收藏' : '已加入收藏');
+      });
+      document.querySelectorAll('.act-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          this.classList.toggle('on');
+          var b = this.querySelector('b');
+          if (b) {
+            var n = parseInt(b.textContent, 10) || 0;
+            b.textContent = this.classList.contains('on') ? (n + 1) : (n - 1);
+          }
+        });
+      });
+      document.querySelectorAll('.follow').forEach(function (f) {
+        f.addEventListener('click', function () {
+          var on = this.textContent === '已关注';
+          this.textContent = on ? '+ 关注' : '已关注';
+          toast(on ? '已取消关注' : '关注成功');
+        });
+      });
+
+      /* ---- 初始页面（支持刷新后保持 hash） ---- */
+      var initial = location.hash.replace('#', '');
+      showPage(initial || 'home', false);
+    })();
+  </script>
+</body>
+
+</html>
